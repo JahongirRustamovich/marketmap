@@ -1,0 +1,19 @@
+<!--users/templates/users/choose_role.html-->
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Rol tanlash{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <h1 class="mb-4">Rol tanlang</h1>
+    <p class="lead">Iltimos, davom etish uchun o‘z rolingizni tanlang:</p>
+    <div class="d-flex justify-content-center gap-4 mt-4">
+        <a href="{% url 'users:register-customer' %}" class="btn btn-outline-primary btn-lg px-4">Xaridor</a>
+        <a href="{% url 'users:register-shop-owner' %}" class="btn btn-outline-success btn-lg px-4">Sotuvchi</a>
+    </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,32 @@
+<!--users/templates/users/profile.html-->
+
+{% extends 'base.html' %}
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-center">Profil</h2>
+
+    <div class="mb-4 text-center">
+        <a href="{% url 'shops:create-shop' %}" class="btn btn-outline-primary me-2">Yangi do‘kon qo‘shish</a>
+        <a href="{% url 'products:create-product' %}" class="btn btn-outline-success">Mahsulot qo‘shish</a>
+    </div>
+
+    <div class="card mx-auto shadow-sm" style="max-width: 600px;">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Sizning do‘konlaringiz:</h5>
+            <ul class="list-group">
+                {% for shop in request.user.shops.all %}
+                    <li class="list-group-item">{{ shop }}</li>
+                {% empty %}
+                    <li class="list-group-item text-muted">Sizda hali do‘konlar mavjud emas.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

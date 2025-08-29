@@ -1,0 +1,24 @@
+<!--products/templates/products/create_product.html-->
+
+{% extends 'base.html' %}
+{% load static %}  {# 👈 static fayllarni ishlatish uchun #}
+
+{% block title %}Mahsulot qo‘shish{% endblock %}
+
+{% block content %}
+<h2>Mahsulot qo‘shish</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Saqlash</button>
+</form>
+
+{% endblock %}
+
+
+
+
+
+

@@ -1,0 +1,37 @@
+<!--templates/home.html-->
+
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <h1>MarketMap'ga Xush Kelibsiz!</h1>
+    <p>Yaqin atrofdagi bozor va do‘konlarni toping, buyurtma bering yoki o‘z do‘koningizni yarating.</p>
+
+    {% if not user.is_authenticated %}
+        <div class="auth-links">
+            <a href="{% url 'users:register-customer' %}" class="btn">Xaridor sifatida ro‘yxatdan o‘tish</a>
+            <a href="{% url 'users:register-shop-owner' %}" class="btn outline">Do‘kon egasi sifatida ro‘yxatdan o‘tish</a>
+        </div>
+    {% elif not user.is_customer and not user.is_shop_owner %}
+        <div class="alert alert-info">
+            Iltimos, <a href="{% url 'users:choose-role' %}">rolingizni tanlang</a>!
+        </div>
+    {% endif %}
+
+    <div class="market-btn">
+        <a href="{% url 'markets:market-list' %}" class="btn primary">Bozorlarni ko‘rish</a>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+

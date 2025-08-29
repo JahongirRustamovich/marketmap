@@ -1,0 +1,29 @@
+<!-- users/templates/users/register_shop_owner.html-->
+
+{% extends 'base.html' %}
+{% block title %}Do‘kon egasi ro‘yxatdan o‘tish{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4>Do‘kon egasi ro‘yxatdan o‘tish</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">Ro‘yxatdan o‘tish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

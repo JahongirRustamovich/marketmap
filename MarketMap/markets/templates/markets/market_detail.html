@@ -1,0 +1,16 @@
+<!--products/templates/products/market_detail.html-->
+
+{% extends 'base.html' %}
+
+{% block title %}{{ market.name }} - Tafsilotlar{% endblock %}
+
+{% block content %}
+<h1>{{ market.name }}</h1>
+<p>{{ market.description }}</p>
+<p><strong>Manzil:</strong> {{ market.address }}</p>
+{% endblock %}
+
+
+
+
+

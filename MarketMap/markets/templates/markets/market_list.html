@@ -1,0 +1,26 @@
+<!--products/templates/products/market_list.html-->
+
+{% extends 'base.html' %}
+
+{% load static %}  {# <-- Add this line #}
+
+{% block title %}Bozorlar ro‘yxati{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'markets/css/styles.css' %}">
+<ul>
+  {% for market in markets %}
+    <li>
+      <a href="{% url 'markets:market-detail' market.pk %}" class="market-link" data-market-id="{{ market.id }}" data-market-name="{{ market.name }}">
+        {{ market.name }}
+      </a>
+    </li>
+  {% empty %}
+    <li>Bozorlar mavjud emas.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+
+
+
+
